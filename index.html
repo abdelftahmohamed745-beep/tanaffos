@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تنفّس — تمارين تنفس وتهدئة</title>
+<meta name="description" content="تمارين تنفس موجّهة بالأنيميشن: تهدئة، طاقة، نوم، وتقنية 4-7-8.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1414; --card:#122120; --line:rgba(140,230,210,.10);
+  --teal:#5eead4; --teal2:#14b8a6; --text:#edfefa; --dim:#7fa8a0; --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+  background-image:radial-gradient(550px 380px at 85% 0%,rgba(94,234,212,.10),transparent 60%),radial-gradient(400px 300px at 0% 100%,rgba(20,184,166,.08),transparent 60%)}
+.wrap{max-width:430px;margin:0 auto;padding:20px 16px 90px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{display:flex;gap:10px;align-items:center}
+.logo .dot{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));display:grid;place-items:center;box-shadow:0 6px 18px rgba(94,234,212,.3)}
+.logo .dot svg{width:20px;height:20px}
+.logo h1{font-size:22px;font-weight:800}
+.logo small{display:block;font-size:10.5px;color:var(--dim)}
+.min-pill{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:7px 13px;font-size:11.5px;color:var(--teal);font-weight:700}
+
+.ex-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-bottom:12px;cursor:pointer;transition:.2s;display:flex;gap:14px;align-items:center;animation:fade .35s backwards}
+.ex-card:nth-child(2){animation-delay:.05s}.ex-card:nth-child(3){animation-delay:.1s}.ex-card:nth-child(4){animation-delay:.15s}.ex-card:nth-child(5){animation-delay:.2s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.ex-card:active{transform:scale(.98)}
+.ex-card .ic{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.ex-card .inf{flex:1}
+.ex-card .inf b{display:block;font-size:15.5px;font-weight:800;margin-bottom:2px}
+.ex-card .inf span{font-size:11.5px;color:var(--dim);line-height:1.7;display:block}
+.ex-card .go{color:var(--teal);font-size:18px}
+
+.session{display:none;position:fixed;inset:0;background:var(--bg);z-index:40;flex-direction:column;align-items:center;justify-content:center;padding:30px}
+.session.on{display:flex}
+.breath-stage{position:relative;width:300px;height:300px;display:grid;place-items:center;margin-bottom:36px}
+.ring-glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.14),transparent 70%);transition:transform 4s ease-in-out}
+.breath-circle{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(94,234,212,.9),rgba(20,184,166,.85));box-shadow:0 0 60px rgba(94,234,212,.4);display:grid;place-items:center;transition:transform 4s cubic-bezier(.4,0,.4,1)}
+.breath-circle span{font-size:44px;font-weight:300;color:#042e2a;font-variant-numeric:tabular-nums}
+.orb{position:absolute;border-radius:50%;background:rgba(94,234,212,.25);animation:orb 7s infinite ease-in-out}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(14px,-20px) scale(1.3)}}
+.phase{font-size:23px;font-weight:800;margin-bottom:8px;min-height:32px}
+.phase-sub{font-size:13px;color:var(--dim);margin-bottom:34px}
+.sess-ctl{display:flex;gap:12px;align-items:center}
+.sess-ctl .end{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:14px;padding:12px 24px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.rounds{position:absolute;top:60px;display:flex;gap:8px}
+.rounds i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.15);transition:.3s}
+.rounds i.done{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+
+.done-view{display:none;flex-direction:column;align-items:center;text-align:center}
+.done-view.on{display:flex}
+.done-view .big{font-size:56px;margin-bottom:16px;animation:pop .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(0)}}
+.done-view h2{font-size:21px;font-weight:800;margin-bottom:8px}
+.done-view p{color:var(--dim);font-size:13.5px;margin-bottom:26px;line-height:1.9}
+.btn-main{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#042e2a;border:0;font-family:inherit;font-weight:800;font-size:15px;padding:14px 34px;border-radius:16px;cursor:pointer;box-shadow:0 8px 24px rgba(94,234,212,.3)}
+
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-top:8px}
+.info-card h2{font-size:14px;font-weight:800;margin-bottom:10px}
+.info-card p{font-size:12.5px;color:var(--dim);line-height:2}
+.info-card b{color:var(--text)}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-size:21px;font-weight:800;color:var(--teal)}
+.stat span{font-size:10.5px;color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:11px;padding-top:16px;opacity:.8}
+@media(min-width:431px){body{display:flex;justify-content:center}.wrap{width:430px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#042e2a" stroke-width="2.2" stroke-linecap="round"><path d="M12 3c-4 4-7 7.5-7 11a7 7 0 0014 0c0-3.5-3-7-7-11z"/><path d="M9.5 13.5a2.5 2.5 0 002.5 2.5"/></svg></div>
+      <div><h1>تنفّس</h1><small>تهدئة وتركيز</small></div>
+    </div>
+    <div class="min-pill" id="minPill">0 دقيقة هدوء</div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat"><b id="stSess">0</b><span>جلسة إجمالي</span></div>
+    <div class="stat"><b id="stStreak">0</b><span>يوم متواصل</span></div>
+  </div>
+
+  <div id="exList"></div>
+
+  <div class="info-card">
+    <h2>ليه التنفس؟ 🌬️</h2>
+    <p>٥ دقايق تنفس منتظم بتقلل الكورتيزول وبتنشّط الجهاز العصبي الباراسمبثاوي. <b>٤-٧-٨</b> للنوم، <b>التنفس المربع</b> للتركيز، و<b>التنفس العميق</b> للقلق.</p>
+  </div>
+  <footer>خد نفس… عميق 🌿</footer>
+</div>
+
+<div class="session" id="session">
+  <div class="rounds" id="rounds"></div>
+  <div class="breath-stage">
+    <div class="ring-glow" id="glow"></div>
+    <div class="orb" style="width:36px;height:36px;top:8%;right:12%"></div>
+    <div class="orb" style="width:22px;height:22px;bottom:14%;left:8%;animation-delay:2s"></div>
+    <div class="orb" style="width:16px;height:16px;top:30%;left:2%;animation-delay:4s"></div>
+    <div class="breath-circle" id="circle"><span id="count">4</span></div>
+  </div>
+  <div class="phase" id="phase">شهيق</div>
+  <div class="phase-sub" id="phaseSub">من مناخيرك… بالراحة</div>
+  <div class="sess-ctl"><button class="end" id="endBtn">إنهاء الجلسة</button></div>
+  <div class="done-view" id="doneView">
+    <div class="big">🌿</div>
+    <h2 id="doneTitle">جلسة كاملة!</h2>
+    <p id="doneSub">خدت وقت لنفسك. جسمك وعقلك شاكرينلك.</p>
+    <button class="btn-main" id="doneBtn">تمام</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const EXERCISES=[
+  {id:'calm',name:'تهدئة الأعصاب',icon:'🌊',bg:'rgba(94,234,212,.12)',desc:'شهيق ٤ · زفير ٦ — للقلق والتوتر',phases:[['شهيق','من مناخيرك… بالراحة',4],['زفير','من بؤك… أطول من الشهيق',6]],rounds:6},
+  {id:'box',name:'التنفس المربع',icon:'⬜',bg:'rgba(129,140,248,.14)',desc:'٤·٤·٤·٤ — للتركيز قبل شغل مهم',phases:[['شهيق','عد لأربعة وأنت بتشيل الهوا',4],['احبس','ثبّت الهوا جواك',4],['زفير','طلّع الهوا كله',4],['احبس','فضّي واثبت',4]],rounds:5},
+  {id:'478',name:'تقنية ٤-٧-٨',icon:'😴',bg:'rgba(253,230,138,.12)',desc:'للنوم العميق — شهيق ٤ · حبس ٧ · زفير ٨',phases:[['شهيق','من مناخيرك لعد ٤',4],['احبس','ثبّت بهدوء لعد ٧',7],['زفير','بصوت خفيف لعد ٨',8]],rounds:4},
+  {id:'energy',name:'شحنة طاقة',icon:'⚡',bg:'rgba(255,150,100,.12)',desc:'أنفاس سريعة قصيرة — صحصح جسمك',phases:[['شهيق','سريع وعميق',2],['زفير','قوي وقصير',2]],rounds:12},
+];
+let S=JSON.parse(localStorage.getItem('tanaffos')||'null')||{sessions:0,mins:0,days:{}};
+const save=()=>localStorage.setItem('tanaffos',JSON.stringify(S));
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+function renderStats(){
+  $('#stSess').textContent=S.sessions;
+  $('#minPill').textContent=S.mins+' دقيقة هدوء';
+  let st=0,t=new Date();
+  if(!S.days[dayKey()])t.setDate(t.getDate()-1);
+  for(let i=0;i<370;i++){const k=dayKey(new Date(t.getTime()-i*864e5));if(S.days[k])st++;else break}
+  $('#stStreak').textContent=st;
+}
+$('#exList').innerHTML=EXERCISES.map((e,i)=>`
+  <div class="ex-card" data-i="${i}">
+    <div class="ic" style="background:${e.bg}">${e.icon}</div>
+    <div class="inf"><b>${e.name}</b><span>${e.desc}</span></div>
+    <div class="go">‹</div>
+  </div>`).join('');
+
+let timers=[],curEx=null,phaseIdx=0,roundIdx=0;
+function clearTimers(){timers.forEach(t=>clearTimeout(t));timers=[]}
+const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+
+$('#exList').onclick=e=>{
+  const c=e.target.closest('.ex-card');if(!c)return;
+  startSession(EXERCISES[+c.dataset.i]);
+};
+function startSession(ex){
+  curEx=ex;roundIdx=0;
+  $('#session').classList.add('on');
+  $('#doneView').classList.remove('on');
+  document.querySelector('.breath-stage').style.display='grid';
+  document.querySelector('.phase').style.display='block';
+  document.querySelector('.phase-sub').style.display='block';
+  document.querySelector('.sess-ctl').style.display='flex';
+  $('#rounds').innerHTML=ex.phases&&Array.from({length:ex.rounds},()=>'<i></i>').join('');
+  document.body.style.overflow='hidden';
+  runPhase(0);
+}
+function runPhase(pi){
+  const ex=curEx,ph=ex.phases[pi];
+  const circle=$('#circle'),count=$('#count'),glow=$('#glow');
+  $('#phase').textContent=ph[0];
+  $('#phaseSub').textContent=ph[1];
+  // visual: inhale expands, exhale contracts, hold stays
+  const scale=ph[0]==='شهيق'?1.45:ph[0]==='زفير'?1:glow.dataset.s||1;
+  glow.dataset.s=scale;
+  circle.style.transition=`transform ${ph[2]}s cubic-bezier(.4,0,.4,1)`;
+  glow.style.transition=`transform ${ph[2]}s ease-in-out`;
+  requestAnimationFrame(()=>{circle.style.transform=`scale(${scale})`;glow.style.transform=`scale(${scale*1.05})`});
+  let rem=ph[2];
+  count.textContent=rem;
+  const iv=setInterval(()=>{rem--;if(rem>0)count.textContent=rem;else clearInterval(iv)},1000);
+  timers.push(iv);
+  later(()=>{
+    const ni=pi+1;
+    if(ni<ex.phases.length)runPhase(ni);
+    else{
+      roundIdx++;
+      const dots=document.querySelectorAll('#rounds i');
+      if(dots[roundIdx-1])dots[roundIdx-1].classList.add('done');
+      if(roundIdx<ex.rounds)runPhase(0);
+      else endSession(true);
+    }
+  },ph[2]*1000+60);
+}
+function endSession(finished){
+  clearTimers();
+  if(finished){
+    S.sessions++;
+    const secs=curEx.phases.reduce((a,p)=>a+p[2],0)*curEx.rounds;
+    S.mins+=Math.max(1,Math.round(secs/60));
+    S.days[dayKey()]=true;
+    save();renderStats();
+    document.querySelector('.breath-stage').style.display='none';
+    document.querySelector('.phase').style.display='none';
+    document.querySelector('.phase-sub').style.display='none';
+    document.querySelector('.sess-ctl').style.display='none';
+    $('#doneTitle').textContent='جلسة "'+curEx.name+'" كاملة!';
+    $('#doneView').classList.add('on');
+    if(navigator.vibrate)navigator.vibrate([30,60,30]);
+  }else{
+    $('#session').classList.remove('on');
+    document.body.style.overflow='';
+  }
+}
+$('#endBtn').onclick=()=>endSession(false);
+$('#doneBtn').onclick=()=>{$('#session').classList.remove('on');document.body.style.overflow=''};
+renderStats();
+</script>
+</body>
+</html>
